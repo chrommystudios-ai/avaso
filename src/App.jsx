@@ -28,7 +28,6 @@ import {
   MailIcon,
   MortarIcon,
   PhoneIcon,
-  PlayCircleIcon,
   ProductsPackIcon,
   SealCheckIcon,
   SearchIcon,
@@ -36,6 +35,7 @@ import {
   SocialIcon,
   UserIcon,
   UsersIcon,
+  WellnessSwoosh,
   WhyConnectors,
 } from './Icons.jsx'
 
@@ -178,7 +178,6 @@ export default function App() {
   const [productsMenuOpen, setProductsMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const [heroFocus, setHeroFocus] = useState(0)
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
 
@@ -406,39 +405,21 @@ export default function App() {
 
       <main>
         <section className="hero-section" id="home">
-          <div className={`hero-media hero-shift-${heroFocus}`} aria-hidden="true">
-            <img src={img('hero')} alt="" className="hero-img" />
+          <div className="hero-media" aria-hidden="true">
+            <img src={img('hero-light')} alt="" className="hero-img" />
           </div>
-
-          <button
-            type="button"
-            className="hero-arrow hero-arrow-left"
-            aria-label="Previous hero slide"
-            onClick={() => setHeroFocus((s) => (s + 3) % 4)}
-          >
-            <ChevronLeftIcon />
-          </button>
 
           <div className="container hero-inner">
             <div className="hero-copy">
-              <span className="hero-pill">
-                <LeafIcon className="hero-pill-leaf" filled />
-                <span>Natural | Safe | Effective</span>
-              </span>
+              <span className="hero-eyebrow">Natural &nbsp;|&nbsp; Safe &nbsp;|&nbsp; Effective</span>
               <h1>
-                {C.hero.title} <em>{C.hero.accent}</em>
+                {C.hero.title}{' '}
+                <em className="hero-accent">
+                  {C.hero.accent}
+                  <WellnessSwoosh />
+                </em>
               </h1>
               <p className="hero-text">{C.hero.text}</p>
-              <div className="hero-ctas">
-                <a className="btn btn-sun" href="#products">
-                  <span>Shop Now</span>
-                  <ArrowRightIcon />
-                </a>
-                <a className="btn btn-ghost" href="#about">
-                  <PlayCircleIcon />
-                  <span>Our Story</span>
-                </a>
-              </div>
               <ul className="hero-points">
                 {C.hero.points.map((point, idx) => {
                   const Icon = HERO_POINT_ICONS[idx]
@@ -454,15 +435,6 @@ export default function App() {
               </ul>
             </div>
           </div>
-
-          <button
-            type="button"
-            className="hero-arrow hero-arrow-right"
-            aria-label="Next hero slide"
-            onClick={() => setHeroFocus((s) => (s + 1) % 4)}
-          >
-            <ChevronRightIcon />
-          </button>
 
           <HeroWave />
         </section>

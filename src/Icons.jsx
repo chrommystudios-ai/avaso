@@ -329,16 +329,37 @@ export function SocialIcon({ name, className = '' }) {
   )
 }
 
+export function WellnessSwoosh() {
+  return (
+    <svg
+      className="wellness-swoosh"
+      viewBox="0 0 260 18"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M4,14 C82,3 172,2 256,9 C170,7 82,10 4,16 Z" fill="currentColor" />
+    </svg>
+  )
+}
+
 export function HeroWave() {
   return (
     <svg
       className="wave-svg hero-wave"
-      viewBox="0 0 1440 72"
+      viewBox="0 0 1440 104"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
       <path
-        d="M0,18 C240,68 480,68 740,42 C1020,14 1260,16 1440,36 L1440,72 L0,72 Z"
+        d="M0,26 C185,4 380,14 610,50 L0,68 Z"
+        fill="#B3C46C"
+      />
+      <path
+        d="M0,36 C195,12 395,28 615,54 C855,80 1130,42 1440,12 L1440,104 L0,104 Z"
+        fill="#1F3D08"
+      />
+      <path
+        d="M0,78 C340,102 680,102 1030,78 C1240,64 1360,68 1440,78 L1440,104 L0,104 Z"
         fill="#FDF7EC"
       />
     </svg>
